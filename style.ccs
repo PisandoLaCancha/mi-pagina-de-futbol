@@ -1,0 +1,72 @@
+:root{
+  --bg:#0b0b0b;
+  --panel:#0f0f0f;
+  --gold:#d4af37;
+  --nav:#04203a; /* azul marino oscuro */
+  --white:#ffffff;
+  --muted:#cfcfcf;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  -webkit-font-smoothing:antialiased;
+}
+
+.site-header{
+  background:linear-gradient(90deg, #000 0%, #050505 100%);
+  border-bottom:4px solid rgba(212,175,55,0.06);
+  padding:14px 16px;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.branding{display:flex;flex-direction:column;align-items:center;gap:8px}
+.logo{font-weight:800;font-size:20px;letter-spacing:0.5px}
+.logo-gold{color:var(--gold)}
+.logo-white{color:var(--white)}
+
+.main-nav{display:flex;gap:8px;flex-wrap:wrap}
+.tab-button{
+  background:transparent;border:1px solid rgba(255,255,255,0.06);
+  color:var(--white);padding:8px 12px;border-radius:8px;cursor:pointer;
+}
+.tab-button.active{
+  background:var(--gold); color:#0a0a0a; font-weight:700;
+  box-shadow:0 6px 18px rgba(212,175,55,0.12);
+}
+
+.container{max-width:1100px;margin:18px auto;padding:0 16px}
+
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:14px; border-radius:10px; margin-bottom:14px; border:1px solid rgba(255,255,255,0.03)}
+.card.double{display:grid;grid-template-columns:1fr 320px; gap:12px}
+@media(max-width:900px){ .card.double{grid-template-columns:1fr} }
+
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+.match-row, .upcoming-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+.match-row:last-child, .upcoming-row:last-child{border-bottom:none}
+
+.team{display:flex;align-items:center;gap:10px}
+.team.small{align-items:center}
+.team-name{font-weight:600}
+.score{font-weight:800;font-size:18px;color:var(--gold)}
+
+.escudo{width:38px;height:38px;object-fit:contain;border-radius:6px;background:#fff;padding:3px}
+.escudo.small{width:24px;height:24px}
+
+.tabla{width:100%;border-collapse:collapse;margin-top:8px}
+.tabla thead th{background:rgba(255,255,255,0.02);padding:8px;text-align:left;font-size:13px;color:var(--muted)}
+.tabla td{padding:8px;border-top:1px solid rgba(255,255,255,0.02);font-size:14px}
+.team-cell{display:flex;align-items:center;gap:8px}
+
+/* galería placeholder */
+.gallery{display:flex;flex-wrap:wrap;gap:8px}
+.placeholder{padding:18px;background:rgba(255,255,255,0.02);border-radius:8px;color:var(--muted)}
+
+.site-footer{padding:14px;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02);margin-top:18px}

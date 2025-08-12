@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pisando La Cancha - Prototipo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="branding">
+      <!-- Logo textual para arrancar -->
+      <div class="logo">
+        <span class="logo-gold">Pisando</span> <span class="logo-white">La Cancha</span>
+      </div>
+      <nav class="main-nav" aria-label="Menú principal">
+        <button class="tab-button active" data-target="fixture">Fixture</button>
+        <button class="tab-button" data-target="posiciones">Posiciones</button>
+        <button class="tab-button" data-target="estadisticas">Estadísticas</button>
+        <button class="tab-button" data-target="galeria">Galería</button>
+        <button class="tab-button" data-target="contacto">Contacto</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Fixture -->
+    <section id="fixture" class="tab-content active">
+      <h2>Fixture — Últimos y Próximos</h2>
+      <div id="ultimo-jugado" class="card">
+        <h3>Último jugado (Fecha 1)</h3>
+        <div id="resultsFecha1"></div>
+      </div>
+
+      <div id="proximos" class="card">
+        <h3>Próximos partidos</h3>
+        <div id="nextMatches"></div>
+      </div>
+    </section>
+
+    <!-- Posiciones -->
+    <section id="posiciones" class="tab-content">
+      <h2>Tabla de posiciones</h2>
+
+      <div class="card double">
+        <div>
+          <h3>General</h3>
+          <table id="tablaGeneral" class="tabla"></table>
+        </div>
+
+        <div>
+          <h3>Local</h3>
+          <table id="tablaLocal" class="tabla"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Visitante</h3>
+        <table id="tablaVisitante" class="tabla"></table>
+      </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section id="estadisticas" class="tab-content">
+      <h2>Estadísticas</h2>
+
+      <div class="card">
+        <h3>Goleadores</h3>
+        <table id="goleadores" class="tabla"></table>
+      </div>
+
+      <div class="card">
+        <h3>Valla menos vencida</h3>
+        <div id="vallaMenosVencida"></div>
+      </div>
+
+      <div class="card">
+        <h3>Otros datos</h3>
+        <ul id="otrosDatos"></ul>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" class="tab-content">
+      <h2>Galería</h2>
+      <div class="gallery" id="gallery">
+        <!-- Pega imágenes en folder /escudos o /img y cambia links -->
+        <div class="placeholder">Subí fotos a la carpeta <code>img/</code> o <code>escudos/</code></div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="tab-content">
+      <h2>Contacto y redes</h2>
+      <p>Instagram: <a href="https://instagram.com/" target="_blank">@pisandolacancha</a></p>
+      <p>Email: <a href="mailto:tuemail@ejemplo.com">tuemail@ejemplo.com</a></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <small>© Pisando La Cancha — Prototipo</small>
+  </footer>
+
+  <!-- Script: datos y render -->
+  <script>
+    /*******************************
+     *  CAMBIÁ ESTO: la lista de equipos
+     *  Reemplazá por los 14 reales cuando quieras.
+     *******************************/
+    const teams = [
+      "Atlético MC",
+      "Boca Junior",
+      "Calaveras",
+      "Defensores Del Este",
+      "Deportivo Argentino",
+      "Estudiantes Unidos",
+      "Fútbol Club Henderson",
+      "Huracán FC",
+      "Independiente MC",
+      "Juventud Unida",
+      "KDT",
+      "Maderense",
+      "San Martín",
+      "Unión"
+    ];
+
+    // Nombre del archivo de escudo = slug(team) + .png
+    function slug(name) {
+      return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g,'');
+    }
+
+    /*******************************
+     * RESULTADOS FECHA 1
+     * Cada objeto: {home: indexTeam, away: indexTeam, hg: goalsHome, ag: goalsAway}
+     * Indices según el array "teams" (0..13)
+     *******************************/
+    const resultsFecha1 = [
+      {home:0, away:1, hg:2, ag:1},
+      {home:2, away:3, hg:0, ag:0},
+      {home:4, away:5, hg:1, ag:3},
+      {home:6, away:7, hg:2, ag:2},
+      {home:8, away:9, hg:0, ag:1},
+      {home:10, away:11, hg:3, ag:0},
+      {home:12, away:13, hg:1, ag:4}
+    ];
+
+    // Próximos partidos (ejemplo)
+    const nextMatches = [
+      {date:"Fecha 2", home:1, away:2},
+      {date:"Fecha 2", home:3, away:4},
+      {date:"Fecha 2", home:5, away:6},
+      {date:"Fecha 2", home:7, away:8},
+      {date:"Fecha 2", home:9, away:10},
+      {date:"Fecha 2", home:11, away:12},
+      {date:"Fecha 2", home:13, away:0}
+    ];
+
+    // Goleadores -- podés editar esto
+    let goleadores = [
+      {player:"E. Naser", team:5, goals:1},
+      {player:"D. González", team:5, goals:1},
+      {player:"A. Cano", team:12, goals:1}
+      {player:"S. Geloso", team:12, goals:1}
+      {player:"B. Reid", team:12, goals:1}
+      {player:"I. Pizzano", team:9, goals:1}
+      {player:"S. Martín", team:9, goals:1}
+      {player:"T. Zaratiegui", team:9, goals:1}
+      {player:"R. Barni", team:4, goals:1}
+      {player:"M. Rossi", team:4, goals:1}
+    ];
+
+    // Render: resultados Fecha1
+    function renderResultsFecha1() {
+      const container = document.getElementById('resultsFecha1');
+      container.innerHTML = '';
+      resultsFecha1.forEach(m => {
+        const row = document.createElement('div');
+        row.className = 'match-row';
+        // imagen escudo home
+        const homeImg = `<img class="escudo" src="escudos/${slug(teams[m.home])}.png" alt="${teams[m.home]}" onerror="this.style.display='none';">`;
+        const awayImg = `<img class="escudo" src="escudos/${slug(teams[m.away])}.png" alt="${teams[m.away]}" onerror="this.style.display='none';">`;
+        row.innerHTML = `
+          <div class="team">${homeImg}<span class="team-name">${teams[m.home]}</span></div>
+          <div class="score">${m.hg} - ${m.ag}</div>
+          <div class="team">${awayImg}<span class="team-name">${teams[m.away]}</span></div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // Render: próximos partidos
+    function renderNextMatches() {
+      const c = document.getElementById('nextMatches');
+      c.innerHTML = '';
+      nextMatches.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'upcoming-row';
+        div.innerHTML = `<strong>${m.date}</strong>
+          <div class="team small">
+            <img class="escudo" src="escudos/${slug(teams[m.home])}.png" alt="${teams[m.home]}" onerror="this.style.display='none';">
+            <span>${teams[m.home]}</span>
+          </div>
+          <span class="vs">vs</span>
+          <div class="team small">
+            <img class="escudo" src="escudos/${slug(teams[m.away])}.png" alt="${teams[m.away]}" onerror="this.style.display='none';">
+            <span>${teams[m.away]}</span>
+          </div>`;
+        c.appendChild(div);
+      });
+    }
+
+    // Calcula tablas (general / local / visitante) a partir de resultsFecha1
+    function computeTables() {
+      // inicializo estructura
+      const stats = teams.map(name => ({
+        name,
+        played:0, wins:0, draws:0, losses:0, gf:0, ga:0, points:0,
+        home: {played:0,wins:0,draws:0,losses:0, gf:0, ga:0, points:0},
+        away: {played:0,wins:0,draws:0,losses:0, gf:0, ga:0, points:0}
+      }));
+
+      resultsFecha1.forEach(m => {
+        const h = stats[m.home];
+        const a = stats[m.away];
+
+        // actualizar goles y PJ
+        h.played++; a.played++;
+        h.home.played++; a.away.played++;
+
+        h.gf += m.hg; h.ga += m.ag;
+        a.gf += m.ag; a.ga += m.hg;
+
+        h.home.gf += m.hg; h.home.ga += m.ag;
+        a.away.gf += m.ag; a.away.ga += m.hg;
+
+        // resultados
+        if (m.hg > m.ag) {
+          h.wins++; a.losses++;
+          h.home.wins++; a.away.losses++;
+          h.points += 3; h.home.points += 3;
+        } else if (m.hg < m.ag) {
+          a.wins++; h.losses++;
+          a.away.wins++; h.home.losses++;
+          a.points += 3; a.away.points += 3;
+        } else {
+          h.draws++; a.draws++;
+          h.home.draws++; a.away.draws++;
+          h.points += 1; a.points += 1;
+          h.home.points += 1; a.away.points += 1;
+        }
+      });
+
+      // ordenar por puntos, diferencia de gol, gf
+      const byGeneral = [...stats].sort((x,y) => {
+        if (y.points !== x.points) return y.points - x.points;
+        const dgY = (y.gf - y.ga), dgX = (x.gf - x.ga);
+        if (dgY !== dgX) return dgY - dgX;
+        return y.gf - x.gf;
+      });
+
+      const byHome = [...stats].sort((x,y) => {
+        if (y.home.points !== x.home.points) return y.home.points - x.home.points;
+        const dgY = (y.home.gf - y.home.ga), dgX = (x.home.gf - x.home.ga);
+        if (dgY !== dgX) return dgY - dgX;
+        return y.home.gf - x.home.gf;
+      });
+
+      const byAway = [...stats].sort((x,y) => {
+        if (y.away.points !== x.away.points) return y.away.points - x.away.points;
+        const dgY = (y.away.gf - y.away.ga), dgX = (x.away.gf - x.away.ga);
+        if (dgY !== dgX) return dgY - dgX;
+        return y.away.gf - x.away.gf;
+      });
+
+      return { byGeneral, byHome, byAway, stats };
+    }
+
+    // Render tabla a un elemento
+    function renderTabla(elementId, list, type='general') {
+      const el = document.getElementById(elementId);
+      el.innerHTML = '';
+      // encabezado
+      const thead = `<thead>
+        <tr>
+          <th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GA</th><th>DG</th><th>Pts</th>
+        </tr></thead>`;
+      let rows = '';
+      list.forEach((t, idx) => {
+        const name = t.name;
+        const pj = (type==='general') ? t.played : (type==='local' ? t.home.played : t.away.played);
+        const w = (type==='general') ? t.wins : (type==='local' ? t.home.wins : t.away.wins);
+        const d = (type==='general') ? t.draws : (type==='local' ? t.home.draws : t.away.draws);
+        const l = (type==='general') ? t.losses : (type==='local' ? t.home.losses : t.away.losses);
+        const gf = (type==='general') ? t.gf : (type==='local' ? t.home.gf : t.away.gf);
+        const ga = (type==='general') ? t.ga : (type==='local' ? t.home.ga : t.away.ga);
+        const pts = (type==='general') ? t.points : (type==='local' ? t.home.points : t.away.points);
+        const dg = gf - ga;
+        rows += `<tr>
+          <td>${idx+1}</td>
+          <td class="team-cell"><img class="escudo small" src="escudos/${slug(name)}.png" alt="${name}" onerror="this.style.display='none';">${name}</td>
+          <td>${pj}</td><td>${w}</td><td>${d}</td><td>${l}</td><td>${gf}</td><td>${ga}</td><td>${dg}</td><td>${pts}</td>
+        </tr>`;
+      });
+      el.innerHTML = thead + `<tbody>${rows}</tbody>`;
+    }
+
+    // Render goleadores (tabla simple)
+    function renderGoleadores() {
+      const el = document.getElementById('goleadores');
+      el.innerHTML = '<thead><tr><th>#</th><th>Jugador</th><th>Equipo</th><th>Goles</th></tr></thead>';
+      const rows = goleadores.sort((a,b) => b.goals - a.goals).map((g, i) => {
+        return `<tr><td>${i+1}</td><td>${g.player}</td><td class="team-cell">${teams[g.team]}</td><td>${g.goals}</td></tr>`;
+      }).join('');
+      el.innerHTML += `<tbody>${rows}</tbody>`;
+    }
+
+    // Valla menos vencida
+    function renderVallaMenosVencida(byGeneral) {
+      const best = [...byGeneral].sort((a,b) => a.ga - b.ga)[0];
+      const el = document.getElementById('vallaMenosVencida');
+      el.innerHTML = `<strong>${best.name}</strong> — ${best.ga} goles en contra (en ${best.played} PJ)`;
+    }
+
+    // Otros datos ejemplo
+    function renderOtros(byGeneral) {
+      const topGF = [...byGeneral].sort((a,b) => b.gf - a.gf)[0];
+      const el = document.getElementById('otrosDatos');
+      el.innerHTML = `<li>Más goles a favor: <strong>${topGF.name}</strong> (${topGF.gf})</li>
+                      <li>Mejor defensa: <strong>${byGeneral.sort((a,b)=>a.ga-b.ga)[0].name}</strong></li>`;
+    }
+
+    // inic
+    function init() {
+      renderResultsFecha1();
+      renderNextMatches();
+      const {byGeneral, byHome, byAway} = computeTables();
+      renderTabla('tablaGeneral', byGeneral, 'general');
+      renderTabla('tablaLocal', byHome, 'local');
+      renderTabla('tablaVisitante', byAway, 'away');
+      renderGoleadores();
+      renderVallaMenosVencida(byGeneral);
+      renderOtros(byGeneral);
+    }
+
+    // pestañas
+    document.querySelectorAll('.tab-button').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const target = btn.getAttribute('data-target');
+        document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    // ejecuta init
+    init();
+
+    // Nota: para editar los equipos/resultado -> cambiar la variable "teams" y "resultsFecha1" arriba.
+  </script>
+
+</body>
+</html>
